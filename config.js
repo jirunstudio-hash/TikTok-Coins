@@ -8,11 +8,11 @@
  */
 window.APP_CONFIG = {
     // JSONBin.io v3 Credentials
-    JSONBIN_BIN_ID: 'GANTI_DENGAN_BIN_ID_ANDA',
-    JSONBIN_MASTER_KEY: 'GANTI_DENGAN_X_MASTER_KEY_ANDA',
+    JSONBIN_BIN_ID: '6b389ee420bef432c7541829',
+    JSONBIN_MASTER_KEY: '$2a$10$qrJwoMdBfzGoUXtA0TUb4.HRpxqAa1Qf8uO2rV9PwNM8WDsXT5HE6',
 
     // Password default untuk membuka admin.html (bisa diubah di Dashboard Admin)
-    ADMIN_PASSWORD: 'admin123',
+    ADMIN_PASSWORD: 'JirunSmd27-',
 
     // Interval realtime (dalam milidetik)
     MEMBER_HEARTBEAT_MS: 10000,   // Member kirim status ON tiap 10 detik saat apk dibuka
