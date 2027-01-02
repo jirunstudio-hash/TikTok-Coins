@@ -3,95 +3,204 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<title>Admin Dashboard — TikTok Coins</title>
+<title>Admin Dashboard — TikTok Coins (Manga Edition)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
 <script src="./config.js"></script>
 <style>
   :root {
-    --bg: #f4f6f9;
-    --surface: #ffffff;
-    --surface-2: #f8fafc;
-    --border: #e5e7eb;
-    --text: #0f172a;
-    --muted: #64748b;
-    --accent: #fe2c55;
-    --accent-hover: #e11d48;
-    --accent-soft: #fff1f2;
-    --cyan: #0891b2;
-    --on: #10b981;
-    --on-soft: #ecfdf5;
-    --off: #94a3b8;
-    --off-soft: #f1f5f9;
-    --danger: #ef4444;
-    --danger-soft: #fef2f2;
-    --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 14px rgba(15, 23, 42, 0.03);
-    --radius: 14px;
+    --ink: #111111;
+    --paper: #fdfcf7;
+    --card: #ffffff;
+    --paper-dim: #f1efe6;
+    --muted: #525252;
+    --yellow: #ffe600;
+    --cyan: #00e5ff;
+    --red: #ff2e54;
+    --red-hover: #e01b42;
+    --green: #00e676;
+    --green-deep: #007a3d;
+    --border-w: 2.5px;
+    --shadow-sm: 3px 3px 0 #111111;
+    --shadow-md: 5px 5px 0 #111111;
+    --shadow-lg: 7px 7px 0 #111111;
+    --radius: 10px;
   }
 
   * { box-sizing: border-box; }
+
   html, body {
     margin: 0;
     padding: 0;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: var(--bg);
-    color: var(--text);
+    color: var(--ink);
+    background-color: #ebe8dc;
+    background-image:
+      radial-gradient(#11111122 1.25px, transparent 1.25px),
+      radial-gradient(#11111112 1.25px, transparent 1.25px);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
     -webkit-font-smoothing: antialiased;
     min-height: 100vh;
+    min-height: 100dvh;
   }
 
-  /* Admin Login Gate */
+  /* ================= MANGA HELPERS ================= */
+  .comic-font {
+    font-family: 'Bangers', 'Inter', sans-serif;
+    letter-spacing: 0.05em;
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .halftone-band {
+    background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1px, transparent 1px);
+    background-size: 6px 6px;
+  }
+
+  .hatch-bg {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(17, 17, 17, 0.06),
+      rgba(17, 17, 17, 0.06) 4px,
+      transparent 4px,
+      transparent 9px
+    );
+  }
+
+  /* ================= LOGIN GATE (PORTRAIT COVER) ================= */
   .login-gate {
     position: fixed;
     inset: 0;
     z-index: 999;
-    background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 18px;
+    background-color: #161616;
+    background-image:
+      repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,0.06) 0deg 6deg, transparent 6deg 18deg),
+      radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 100% 100%, 10px 10px;
   }
   .login-gate.hidden { display: none; }
+
   .login-box {
+    position: relative;
     width: 100%;
-    max-width: 380px;
-    background: #ffffff;
-    border-radius: 20px;
-    padding: 28px 24px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-    text-align: center;
-  }
-  .brand-mark {
-    width: 48px;
-    height: 48px;
-    margin: 0 auto 14px;
+    max-width: 390px;
+    background: var(--card);
+    border: 3px solid var(--ink);
     border-radius: 14px;
-    background: #0f172a;
+    box-shadow: 8px 8px 0 var(--yellow), 8px 8px 0 3px var(--ink);
+    padding: 26px 20px 22px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .login-box::before {
+    content: "VOLUME 01";
+    position: absolute;
+    top: 12px;
+    right: -28px;
+    transform: rotate(35deg);
+    background: var(--ink);
+    color: var(--yellow);
+    font-family: 'Bangers', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    padding: 3px 34px;
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .brand-mark {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 14px;
+    border-radius: 12px;
+    background: var(--ink);
+    border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--cyan);
     display: grid;
     place-items: center;
+    transform: rotate(-3deg);
   }
+
+  .sfx-tag {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-family: 'Bangers', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    transform: rotate(-1.5deg);
+    margin-bottom: 10px;
+  }
+
   .login-box h1 {
     margin: 0 0 6px;
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-family: 'Bangers', sans-serif;
+    font-size: 32px;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    color: var(--ink);
+    text-transform: uppercase;
   }
-  .login-box p {
-    margin: 0 0 20px;
-    font-size: 13px;
-    color: var(--muted);
+
+  .speech-sub {
+    position: relative;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    padding: 9px 12px;
+    margin: 12px 0 18px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.4;
+    box-shadow: 2px 2px 0 var(--ink);
   }
+  .speech-sub::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 12px;
+    height: 12px;
+    background: var(--paper);
+    border-left: 2px solid var(--ink);
+    border-top: 2px solid var(--ink);
+  }
+
+  /* ================= FORMS & INPUTS ================= */
   .field {
     text-align: left;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   .field label {
-    display: block;
-    font-size: 12px;
-    font-weight: 600;
-    color: #334155;
-    margin-bottom: 6px;
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    margin-bottom: 5px;
+    background: var(--paper-dim);
+    padding: 1px 6px;
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
   }
   .input-wrap {
     position: relative;
@@ -102,375 +211,594 @@
     width: 100%;
     height: 42px;
     padding: 0 12px;
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    font-size: 14px;
+    border: var(--border-w) solid var(--ink);
+    border-radius: 8px;
+    font-size: 13.5px;
     font-family: inherit;
-    color: var(--text);
-    background: #fff;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--card);
     outline: none;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: inset 2px 2px 0 rgba(17,17,17,0.06);
+    transition: box-shadow 0.12s ease, transform 0.12s ease, background 0.12s ease;
   }
+  .input::placeholder { color: #8c8c8c; font-weight: 500; }
   .input:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(254, 44, 85, 0.1);
+    background: #fffef5;
+    box-shadow: 3px 3px 0 var(--ink);
+    transform: translate(-1px, -1px);
   }
-  .input.with-icon { padding-right: 40px; }
+  .input.with-icon { padding-right: 42px; }
+
   .icon-btn-inline {
     position: absolute;
-    right: 6px;
-    background: none;
-    border: none;
-    color: var(--muted);
+    right: 5px;
+    background: var(--paper-dim);
+    border: 2px solid var(--ink);
+    color: var(--ink);
     width: 30px;
     height: 30px;
-    border-radius: 7px;
+    border-radius: 6px;
     display: grid;
     place-items: center;
     cursor: pointer;
   }
-  .icon-btn-inline:hover { background: #f1f5f9; color: var(--text); }
+  .icon-btn-inline:hover { background: var(--yellow); }
+
+  /* ================= MANGA BUTTONS ================= */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 6px;
     height: 40px;
-    padding: 0 15px;
-    border: none;
-    border-radius: 10px;
+    padding: 0 14px;
+    border: var(--border-w) solid var(--ink);
+    border-radius: 8px;
     font-family: inherit;
-    font-size: 13.5px;
-    font-weight: 600;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
     cursor: pointer;
-    transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
     white-space: nowrap;
   }
-  .btn:active { transform: scale(0.98); }
-  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-  .btn-primary { background: var(--accent); color: #fff; }
-  .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
-  .btn-dark { background: #0f172a; color: #fff; }
-  .btn-dark:hover:not(:disabled) { background: #1e293b; }
-  .btn-outline {
-    background: #fff;
-    color: #334155;
-    border: 1px solid var(--border);
+  .btn:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--ink);
   }
-  .btn-outline:hover:not(:disabled) { background: #f8fafc; }
-  .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
-  .btn-danger:hover:not(:disabled) { background: #fee2e2; }
-  .btn-danger-solid { background: var(--danger); color: #fff; }
-  .btn-danger-solid:hover:not(:disabled) { background: #dc2626; }
-  .btn-sm { height: 32px; padding: 0 10px; font-size: 12px; border-radius: 8px; }
-  .btn-block { width: 100%; height: 42px; }
+  .btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  .btn-primary { background: var(--red); color: #ffffff; }
+  .btn-primary:hover:not(:disabled) { background: var(--red-hover); }
+
+  .btn-yellow { background: var(--yellow); color: var(--ink); }
+  .btn-yellow:hover:not(:disabled) { background: #f5d800; }
+
+  .btn-dark { background: var(--ink); color: #ffffff; }
+  .btn-dark:hover:not(:disabled) { background: #262626; }
+
+  .btn-outline { background: var(--card); color: var(--ink); }
+  .btn-outline:hover:not(:disabled) { background: var(--paper-dim); }
+
+  .btn-danger { background: #ffe4ea; color: #b80028; }
+  .btn-danger:hover:not(:disabled) { background: #ffc7d3; }
+
+  .btn-danger-solid { background: var(--red); color: #ffffff; }
+
+  .btn-sm { height: 32px; padding: 0 10px; font-size: 11px; border-width: 2px; box-shadow: 2px 2px 0 var(--ink); }
+  .btn-sm:hover:not(:disabled) { box-shadow: 3px 3px 0 var(--ink); }
+  .btn-sm:active:not(:disabled) { transform: translate(1.5px, 1.5px); box-shadow: 0.5px 0.5px 0 var(--ink); }
+
+  .btn-block { width: 100%; height: 44px; font-size: 13.5px; }
 
   .error-text {
-    color: var(--danger);
-    font-size: 12.5px;
-    font-weight: 500;
-    margin: 8px 0 0;
+    color: #c8002b;
+    font-size: 12px;
+    font-weight: 800;
+    margin: 10px 0 0;
     min-height: 18px;
   }
 
-  /* App Shell */
+  /* ================= PORTRAIT APP SHELL ================= */
   .app {
-    max-width: 1120px;
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    min-height: 100dvh;
     margin: 0 auto;
-    padding: 16px 16px 40px;
+    padding: 14px 12px 44px;
+    background: var(--paper);
+    border-left: 3px solid var(--ink);
+    border-right: 3px solid var(--ink);
+    box-shadow: 0 0 0 1px rgba(17,17,17,0.08), 0 18px 50px rgba(0,0,0,0.18);
+    position: relative;
   }
 
-  /* Topbar */
-  .topbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px 16px;
-    box-shadow: var(--shadow);
-    margin-bottom: 16px;
+  @media (max-width: 486px) {
+    .app {
+      border-left: none;
+      border-right: none;
+      box-shadow: none;
+    }
   }
-  .topbar-left {
+
+  /* ================= HEADER PANEL ================= */
+  .topbar {
+    background: var(--card);
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    padding: 12px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .topbar::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 6px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--ink) 0 14px,
+      var(--yellow) 14px 28px
+    );
+    border-bottom: 2px solid var(--ink);
+  }
+  .topbar-head {
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 10px;
+    margin-top: 6px;
+    margin-bottom: 12px;
   }
   .topbar-logo {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
-    background: #0f172a;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--ink);
+    border: 2.5px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--red);
     display: grid;
     place-items: center;
     flex-shrink: 0;
+    transform: rotate(-2deg);
   }
+  .topbar-title-wrap { min-width: 0; flex: 1; }
   .topbar h1 {
     margin: 0;
-    font-size: 17px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-family: 'Bangers', sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.05em;
+    line-height: 1.05;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .sync-line {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 4px;
+    background: var(--paper-dim);
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    padding: 2px 8px;
+    max-width: 100%;
+  }
+  .sync-line span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .sync-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--off);
+    background: #9ca3af;
+    border: 1.5px solid var(--ink);
     flex-shrink: 0;
   }
   .sync-dot.live {
-    background: var(--on);
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
-    animation: pulseGreen 1.8s infinite;
+    background: var(--green);
+    animation: pulseManga 1.6s infinite;
   }
-  .sync-dot.err { background: var(--danger); }
-  @keyframes pulseGreen {
-    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
-    70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  .sync-dot.err { background: var(--red); }
+  @keyframes pulseManga {
+    0% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.7); }
+    70% { box-shadow: 0 0 0 6px rgba(0, 230, 118, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0); }
   }
+
   .topbar-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
+  .topbar-actions .btn { width: 100%; }
 
-  /* Alert Banner for Missing Config */
+  /* ================= ALERT BANNER ================= */
   .banner {
     display: none;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: stretch;
     gap: 10px;
-    background: #fffbeb;
-    border: 1px solid #fde68a;
-    color: #92400e;
-    border-radius: 12px;
-    padding: 12px 14px;
-    margin-bottom: 16px;
-    font-size: 13px;
-    font-weight: 500;
+    background: var(--yellow);
+    border: 3px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin-bottom: 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.45;
   }
   .banner.show { display: flex; }
+  .banner code {
+    background: #ffffff;
+    border: 1.5px solid var(--ink);
+    padding: 0 4px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+  }
 
-  /* KPI Grid */
+  /* ================= KPI 2x2 COMIC GRID ================= */
   .kpi-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
   }
   .kpi-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
+    background: var(--card);
+    border: 2.5px solid var(--ink);
     border-radius: var(--radius);
-    padding: 14px 16px;
-    box-shadow: var(--shadow);
+    padding: 11px 12px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
   }
+  .kpi-card::after {
+    content: "";
+    position: absolute;
+    right: -12px;
+    bottom: -12px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-image: radial-gradient(rgba(17,17,17,0.16) 1.2px, transparent 1.2px);
+    background-size: 5px 5px;
+    pointer-events: none;
+  }
+  .kpi-card.kpi-accent-on { background: #e8fff1; }
+  .kpi-card.kpi-accent-yellow { background: #fffbe0; }
   .kpi-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--muted);
-    margin-bottom: 6px;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    margin-bottom: 4px;
   }
   .kpi-value {
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 1.1;
+    font-family: 'Bangers', sans-serif;
+    font-size: 30px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: var(--ink);
   }
-  .kpi-value.on { color: #059669; }
-  .kpi-value.off { color: #475569; }
+  .kpi-value.on { color: var(--green-deep); }
+  .kpi-value.off { color: #525252; }
   .kpi-sub {
-    font-size: 11.5px;
+    font-size: 11px;
+    font-weight: 600;
     color: var(--muted);
-    margin-top: 5px;
+    margin-top: 4px;
   }
 
-  /* Two-Column Forms */
-  .panels-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  /* ================= STACKED MANGA PANELS ================= */
+  .panels-stack {
+    display: flex;
+    flex-direction: column;
     gap: 14px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
+    background: var(--card);
+    border: 3px solid var(--ink);
     border-radius: var(--radius);
-    padding: 16px;
-    box-shadow: var(--shadow);
+    padding: 14px;
+    box-shadow: var(--shadow-md);
+    position: relative;
   }
   .card-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px dashed #11111144;
   }
   .card-head h2 {
     margin: 0;
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: -0.015em;
+    font-family: 'Bangers', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.05em;
+    line-height: 1.05;
+    color: var(--ink);
+    text-transform: uppercase;
   }
+  .chapter-num {
+    display: inline-grid;
+    place-items: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 5px;
+    background: var(--ink);
+    color: var(--yellow);
+    border-radius: 5px;
+    font-family: 'Bangers', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .head-title {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+
   .pill {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 11.5px;
-    font-weight: 700;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
     padding: 3px 9px;
     border-radius: 999px;
+    border: 2px solid var(--ink);
     white-space: nowrap;
+    box-shadow: 2px 2px 0 var(--ink);
   }
-  .pill-on { background: var(--on-soft); color: #047857; }
-  .pill-off { background: var(--off-soft); color: #64748b; }
+  .pill-on { background: var(--green); color: var(--ink); }
+  .pill-off { background: #e5e5e5; color: #262626; }
   .pill-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
+    border: 1.5px solid var(--ink);
     background: currentColor;
   }
-  .pill-on .pill-dot {
-    background: var(--on);
-    animation: pulseGreen 1.8s infinite;
-  }
+  .pill-on .pill-dot { background: #ffffff; }
+
   .btn-group {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
   }
+  .btn-group .btn { flex: 1 1 0; }
+
   .hint {
     font-size: 11.5px;
+    font-weight: 600;
     color: var(--muted);
-    margin: 6px 0 0;
+    margin: 7px 0 0;
     line-height: 1.45;
   }
   .inline-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 9px;
   }
 
-  /* Member Monitor Section */
+  /* ================= MEMBER MONITOR (PORTRAIT CARDS) ================= */
+  .sync-badge-mini {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--paper-dim);
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    padding: 2px 7px;
+    white-space: nowrap;
+  }
+
   .toolbar {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-  .search-wrap {
-    flex: 1 1 220px;
-    max-width: 340px;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 12px;
   }
   .filter-tabs {
-    display: inline-flex;
-    background: #f1f5f9;
-    padding: 3px;
-    border-radius: 10px;
-    gap: 2px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
   }
   .filter-tab {
-    border: none;
-    background: transparent;
-    padding: 6px 12px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    padding: 7px 8px;
     border-radius: 7px;
     font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    color: #475569;
-    cursor: pointer;
-  }
-  .filter-tab.active {
-    background: #fff;
-    color: var(--text);
-    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
-  }
-
-  .table-wrap {
-    overflow-x: auto;
-    border: 1px solid var(--border);
-    border-radius: 11px;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-    min-width: 680px;
-  }
-  thead th {
-    text-align: left;
-    padding: 11px 12px;
-    background: #f8fafc;
-    color: #475569;
     font-size: 11.5px;
-    font-weight: 700;
+    font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.03em;
-    border-bottom: 1px solid var(--border);
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--ink);
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
   }
-  tbody td {
-    padding: 12px;
-    border-bottom: 1px solid #f1f5f9;
-    vertical-align: middle;
+  .filter-tab:active { transform: translate(1.5px, 1.5px); box-shadow: 0.5px 0.5px 0 var(--ink); }
+  .filter-tab.active {
+    background: var(--yellow);
   }
-  tbody tr:last-child td { border-bottom: none; }
-  tbody tr:hover td { background: #fafbfd; }
 
-  .device-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 600;
-    color: #0f172a;
-    background: #f1f5f9;
-    padding: 4px 9px;
-    border-radius: 8px;
-    font-size: 12.5px;
+  .member-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
-  .device-raw {
+
+  .member-card {
+    background: var(--paper);
+    border: 2.5px solid var(--ink);
+    border-radius: 9px;
+    padding: 11px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+  }
+  .member-card.is-online {
+    background: #f3fff7;
+    border-color: var(--ink);
+    box-shadow: 3px 3px 0 var(--green-deep), 3px 3px 0 2px var(--ink);
+  }
+  .member-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .member-identity { min-width: 0; }
+  .member-name {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--ink);
+    word-break: break-word;
+    line-height: 1.2;
+  }
+  .member-state-sub {
     font-size: 11px;
+    font-weight: 700;
     color: var(--muted);
-    margin-top: 3px;
+    margin-top: 2px;
   }
-  .cred-cell {
+  .member-card.is-online .member-state-sub { color: var(--green-deep); }
+
+  .member-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #ffffff;
+    border: 2px solid var(--ink);
+    border-radius: 7px;
+    padding: 6px 9px;
+    margin-bottom: 8px;
+  }
+  .cred-val {
     display: flex;
     align-items: center;
     gap: 6px;
+    min-width: 0;
+    flex: 1;
   }
-  .mono {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 12.5px;
-    color: #1e293b;
+  .cred-label {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: #fff;
+    padding: 1px 5px;
+    border-radius: 3px;
+    flex-shrink: 0;
   }
-  .empty-state {
-    text-align: center;
-    padding: 36px 16px;
-    color: var(--muted);
-    font-size: 13.5px;
+  .cred-val .mono {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cred-btns {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
   }
 
-  /* Modal */
+  .member-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-bottom: 9px;
+  }
+  .info-box {
+    background: #ffffff;
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    padding: 6px 8px;
+    min-width: 0;
+  }
+  .info-label {
+    font-size: 9.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .info-value {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    word-break: break-word;
+  }
+  .info-sub {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 1px;
+    word-break: break-word;
+  }
+
+  .member-footer {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 28px 14px;
+    border: 2.5px dashed var(--ink);
+    border-radius: 9px;
+    background: var(--paper);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* Footer note */
+  .manga-footer {
+    margin-top: 18px;
+    text-align: center;
+    font-family: 'Bangers', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  /* ================= MODALS ================= */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.45);
-    backdrop-filter: blur(4px);
+    background: rgba(17, 17, 17, 0.7);
+    background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 8px 8px;
     display: none;
     align-items: center;
     justify-content: center;
@@ -480,104 +808,112 @@
   .modal-backdrop.show { display: flex; }
   .modal {
     width: 100%;
-    max-width: 440px;
-    background: #fff;
-    border-radius: 16px;
-    padding: 20px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+    max-width: 410px;
+    background: var(--card);
+    border: 3px solid var(--ink);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 7px 7px 0 var(--yellow), 7px 7px 0 3px var(--ink);
   }
   .modal h3 {
     margin: 0 0 6px;
-    font-size: 17px;
-    font-weight: 800;
+    font-family: 'Bangers', sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.05em;
+    color: var(--ink);
   }
   .modal p.sub {
-    margin: 0 0 16px;
-    font-size: 13px;
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    font-weight: 600;
     color: var(--muted);
     line-height: 1.45;
+  }
+  .modal p.sub code {
+    background: var(--paper-dim);
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
+    padding: 0 4px;
+    color: var(--ink);
   }
   .modal-footer {
     display: flex;
     justify-content: flex-end;
     gap: 8px;
-    margin-top: 16px;
+    margin-top: 14px;
   }
 
-  /* Toast */
+  /* ================= TOAST ================= */
   .toast {
     position: fixed;
     left: 50%;
-    bottom: 22px;
-    transform: translateX(-50%) translateY(18px);
-    background: #0f172a;
-    color: #fff;
-    padding: 10px 16px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 500;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+    bottom: 20px;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--yellow);
+    color: var(--ink);
+    border: 2.5px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 800;
     opacity: 0;
     pointer-events: none;
-    transition: all 0.2s ease;
+    transition: all 0.18s ease;
     z-index: 1000;
-    white-space: nowrap;
+    max-width: calc(100vw - 28px);
+    text-align: center;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  /* Responsive */
-  @media (max-width: 820px) {
-    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .panels-grid { grid-template-columns: 1fr; }
-    .inline-row { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 520px) {
-    .app { padding: 10px 10px 30px; }
-    .topbar { padding: 12px; }
-    .topbar-actions { width: 100%; }
-    .topbar-actions .btn { flex: 1; }
-  }
 </style>
 </head>
 <body>
 
-<!-- Admin Password Gate -->
+<!-- Admin Password Gate (Portrait Manga Cover) -->
 <div class="login-gate" id="adminLoginGate">
   <div class="login-box">
+    <div class="sfx-tag">PANEL LOGIN!</div>
     <div class="brand-mark" aria-hidden="true">
-      <svg width="26" height="26" viewBox="0 0 48 48" fill="none">
-        <path d="M33.2 8.2C31.4 6.2 30.3 3.6 30.1 1H24.3V31.4C24.3 34.4 21.9 36.8 18.9 36.8C15.9 36.8 13.5 34.4 13.5 31.4C13.5 28.5 15.8 26.1 18.7 26V20.1C12.5 20.2 7.6 25.2 7.6 31.4C7.6 37.6 12.6 42.7 18.9 42.7C25.1 42.7 30.2 37.6 30.2 31.4V15.9C32.8 17.8 36 18.9 39.4 18.9V13.1C37 13 34.7 10.9 33.2 8.2Z" fill="#00F2EA" transform="translate(-1.3,-1)"/>
-        <path d="M33.2 8.2C31.4 6.2 30.3 3.6 30.1 1H24.3V31.4C24.3 34.4 21.9 36.8 18.9 36.8C15.9 36.8 13.5 34.4 13.5 31.4C13.5 28.5 15.8 26.1 18.7 26V20.1C12.5 20.2 7.6 25.2 7.6 31.4C7.6 37.6 12.6 42.7 18.9 42.7C25.1 42.7 30.2 37.6 30.2 31.4V15.9C32.8 17.8 36 18.9 39.4 18.9V13.1C37 13 34.7 10.9 33.2 8.2Z" fill="#FE2C55" transform="translate(1.3,1)"/>
+      <svg width="30" height="30" viewBox="0 0 48 48" fill="none">
+        <path d="M33.2 8.2C31.4 6.2 30.3 3.6 30.1 1H24.3V31.4C24.3 34.4 21.9 36.8 18.9 36.8C15.9 36.8 13.5 34.4 13.5 31.4C13.5 28.5 15.8 26.1 18.7 26V20.1C12.5 20.2 7.6 25.2 7.6 31.4C7.6 37.6 12.6 42.7 18.9 42.7C25.1 42.7 30.2 37.6 30.2 31.4V15.9C32.8 17.8 36 18.9 39.4 18.9V13.1C37 13 34.7 10.9 33.2 8.2Z" fill="#00E5FF" transform="translate(-1.5,-1)"/>
+        <path d="M33.2 8.2C31.4 6.2 30.3 3.6 30.1 1H24.3V31.4C24.3 34.4 21.9 36.8 18.9 36.8C15.9 36.8 13.5 34.4 13.5 31.4C13.5 28.5 15.8 26.1 18.7 26V20.1C12.5 20.2 7.6 25.2 7.6 31.4C7.6 37.6 12.6 42.7 18.9 42.7C25.1 42.7 30.2 37.6 30.2 31.4V15.9C32.8 17.8 36 18.9 39.4 18.9V13.1C37 13 34.7 10.9 33.2 8.2Z" fill="#FF2E54" transform="translate(1.5,1)"/>
         <path d="M33.2 8.2C31.4 6.2 30.3 3.6 30.1 1H24.3V31.4C24.3 34.4 21.9 36.8 18.9 36.8C15.9 36.8 13.5 34.4 13.5 31.4C13.5 28.5 15.8 26.1 18.7 26V20.1C12.5 20.2 7.6 25.2 7.6 31.4C7.6 37.6 12.6 42.7 18.9 42.7C25.1 42.7 30.2 37.6 30.2 31.4V15.9C32.8 17.8 36 18.9 39.4 18.9V13.1C37 13 34.7 10.9 33.2 8.2Z" fill="#FFFFFF"/>
       </svg>
     </div>
-    <h1>Dashboard Admin</h1>
-    <p>Masukkan password admin untuk mengelola member &amp; API Euler Stream.</p>
+    <h1>Admin Dashboard</h1>
+    <div class="speech-sub">
+      Masukkan password admin sekali saja. Sesi tetap aktif sampai kamu tekan <strong>Logout</strong>!
+    </div>
     <form id="adminLoginForm">
       <div class="field">
         <label for="adminPassInput">Password Admin</label>
-        <input class="input" id="adminPassInput" type="password" placeholder="Masukkan password" autocomplete="current-password" required/>
+        <div class="input-wrap">
+          <input class="input with-icon" id="adminPassInput" type="password" placeholder="Masukkan password..." autocomplete="current-password" required/>
+          <button class="icon-btn-inline" id="toggleLoginPassVis" type="button" title="Tampilkan / sembunyikan">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
       </div>
-      <button class="btn btn-primary btn-block" type="submit">Masuk Dashboard</button>
+      <button class="btn btn-primary btn-block" type="submit">Masuk Dashboard →</button>
       <div class="error-text" id="adminLoginErr"></div>
     </form>
   </div>
 </div>
 
-<!-- Main Dashboard -->
+<!-- Main Portrait Manga Dashboard -->
 <div class="app">
   <header class="topbar">
-    <div class="topbar-left">
+    <div class="topbar-head">
       <div class="topbar-logo" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
-          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
-          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
-          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
         </svg>
       </div>
-      <div>
-        <h1>Admin Dashboard — TikTok Coins</h1>
+      <div class="topbar-title-wrap">
+        <h1>TikTok Coins Admin</h1>
         <div class="sync-line">
           <span class="sync-dot" id="syncDot"></span>
           <span id="syncText">Menunggu koneksi JSONBin.io…</span>
@@ -585,101 +921,107 @@
       </div>
     </div>
     <div class="topbar-actions">
-      <button class="btn btn-outline btn-sm" id="btnToggleAuto" type="button">Realtime: ON</button>
-      <button class="btn btn-outline btn-sm" id="btnRefresh" type="button">Refresh</button>
-      <button class="btn btn-dark btn-sm" id="btnOpenDbModal" type="button">Koneksi JSONBin</button>
-      <button class="btn btn-outline btn-sm" id="btnLockAdmin" type="button">Kunci</button>
+      <button class="btn btn-yellow btn-sm" id="btnToggleAuto" type="button">Realtime: ON</button>
+      <button class="btn btn-outline btn-sm" id="btnRefresh" type="button">↻ Refresh</button>
+      <button class="btn btn-dark btn-sm" id="btnOpenDbModal" type="button">JSONBin DB</button>
+      <button class="btn btn-danger btn-sm" id="btnLockAdmin" type="button">Logout</button>
     </div>
   </header>
 
   <div class="banner" id="configBanner">
-    <span>Database JSONBin.io belum diatur. Masukkan <strong>Bin ID</strong> &amp; <strong>X-Master-Key</strong> di file <code>config.js</code> atau klik tombol di kanan.</span>
+    <span>Database JSONBin.io belum diatur! Masukkan <strong>Bin ID</strong> &amp; <strong>X-Master-Key</strong> di file <code>config.js</code> atau tekan tombol di bawah.</span>
     <button class="btn btn-dark btn-sm" id="btnBannerSetup" type="button">Atur JSONBin.io</button>
   </div>
 
-  <!-- KPI Cards -->
+  <!-- KPI 2x2 Grid -->
   <section class="kpi-grid">
     <div class="kpi-card">
       <div class="kpi-label">Total Member</div>
       <div class="kpi-value" id="kpiTotal">0</div>
       <div class="kpi-sub">Akun terdaftar</div>
     </div>
-    <div class="kpi-card">
+    <div class="kpi-card kpi-accent-on">
       <div class="kpi-label">Member ON</div>
       <div class="kpi-value on" id="kpiOnline">0</div>
-      <div class="kpi-sub">Sedang membuka APK</div>
+      <div class="kpi-sub">Lagi buka APK</div>
     </div>
-    <div class="kpi-card">
+    <div class="kpi-card hatch-bg">
       <div class="kpi-label">Member OFF</div>
       <div class="kpi-value off" id="kpiOffline">0</div>
-      <div class="kpi-sub">Tidak membuka APK</div>
+      <div class="kpi-sub">Tidak buka APK</div>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-label">API Euler Stream</div>
-      <div class="kpi-value" id="kpiEuler" style="font-size:18px; padding-top:4px;">Kosong</div>
+    <div class="kpi-card kpi-accent-yellow">
+      <div class="kpi-label">API Euler</div>
+      <div class="kpi-value" id="kpiEuler" style="font-size:24px; padding-top:3px;">Kosong</div>
       <div class="kpi-sub" id="kpiEulerSub">Belum diisi</div>
     </div>
   </section>
 
-  <!-- Settings & Create Member -->
-  <section class="panels-grid">
-    <!-- Euler Stream API Setting -->
+  <!-- Stacked Panels -->
+  <section class="panels-stack">
+    <!-- Panel 1: Euler Stream API Setting -->
     <div class="card">
       <div class="card-head">
-        <h2>Setting API Euler Stream</h2>
+        <div class="head-title">
+          <span class="chapter-num">01</span>
+          <h2>API Euler Stream</h2>
+        </div>
         <span class="pill pill-off" id="eulerPill"><span class="pill-dot"></span><span>Kosong</span></span>
       </div>
       <div class="field">
         <label for="eulerInput">Euler Stream API Key</label>
         <div class="input-wrap">
-          <input class="input with-icon" id="eulerInput" type="password" placeholder="Tempel API Key Euler Stream di sini" autocomplete="off"/>
+          <input class="input with-icon" id="eulerInput" type="password" placeholder="Tempel API Key di sini…" autocomplete="off"/>
           <button class="icon-btn-inline" id="toggleEulerVis" type="button" title="Tampilkan / sembunyikan">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
         </div>
-        <p class="hint">Tersimpan di JSONBin.io dan otomatis dipakai oleh semua APK member tanpa member bisa klik tombol titik 3.</p>
+        <p class="hint">Tersimpan di JSONBin.io dan otomatis dipakai oleh semua APK member tanpa akses tombol titik 3.</p>
       </div>
       <div class="btn-group">
-        <button class="btn btn-primary" id="btnSaveEuler" type="button">Simpan API Key</button>
+        <button class="btn btn-primary" id="btnSaveEuler" type="button">Simpan Key</button>
         <button class="btn btn-outline" id="btnClearEuler" type="button">Hapus Key</button>
       </div>
     </div>
 
-    <!-- Create Member Form -->
+    <!-- Panel 2: Create Member Form -->
     <div class="card">
       <div class="card-head">
-        <h2>Buat Akun Member Baru</h2>
-        <button class="btn btn-outline btn-sm" id="btnGenPass" type="button">Acak Password</button>
+        <div class="head-title">
+          <span class="chapter-num">02</span>
+          <h2>Tambah Member</h2>
+        </div>
+        <button class="btn btn-yellow btn-sm" id="btnGenPass" type="button">Acak Pass</button>
       </div>
       <form id="addMemberForm">
         <div class="inline-row">
           <div class="field">
             <label for="newUsername">Username</label>
-            <input class="input" id="newUsername" type="text" placeholder="contoh: budi01" autocomplete="off" required/>
+            <input class="input" id="newUsername" type="text" placeholder="budi01" autocomplete="off" required/>
           </div>
           <div class="field">
             <label for="newPassword">Password</label>
-            <input class="input" id="newPassword" type="text" placeholder="contoh: 123456" autocomplete="off" required/>
+            <input class="input" id="newPassword" type="text" placeholder="123456" autocomplete="off" required/>
           </div>
         </div>
-        <div class="btn-group">
-          <button class="btn btn-dark" id="btnAddMember" type="submit">+ Tambah Member</button>
-        </div>
-        <p class="hint">Member cukup login 1× di APK. Selama tidak hapus data aplikasi, tidak akan diminta login ulang.</p>
+        <button class="btn btn-dark btn-block" id="btnAddMember" type="submit">+ Tambah Member Baru</button>
+        <p class="hint">Member cukup login 1× di APK. Selama data aplikasi tidak dihapus, sesi tetap tersimpan.</p>
       </form>
     </div>
   </section>
 
-  <!-- Live Member Table -->
+  <!-- Panel 3: Live Member Monitor (Portrait Card Feed) -->
   <section class="card">
     <div class="card-head">
-      <h2>Monitor Member Realtime</h2>
-      <span style="font-size:12px; color:var(--muted);" id="lastSyncLabel">Terakhir sync: -</span>
-    </div>
-    <div class="toolbar">
-      <div class="search-wrap">
-        <input class="input" id="searchInput" type="search" placeholder="Cari username atau perangkat HP…"/>
+      <div class="head-title">
+        <span class="chapter-num">03</span>
+        <h2>Monitor Member</h2>
       </div>
+      <span class="sync-badge-mini" id="lastSyncLabel">Sync: -</span>
+    </div>
+
+    <div class="toolbar">
+      <input class="input" id="searchInput" type="search" placeholder="Cari username atau perangkat HP…"/>
       <div class="filter-tabs" role="tablist">
         <button class="filter-tab active" data-filter="all" type="button">Semua</button>
         <button class="filter-tab" data-filter="on" type="button">ON</button>
@@ -687,34 +1029,22 @@
       </div>
     </div>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Status</th>
-            <th>Username</th>
-            <th>Password</th>
-            <th>Perangkat HP</th>
-            <th>Terakhir Aktif</th>
-            <th style="text-align:right;">Aksi</th>
-          </tr>
-        </thead>
-        <tbody id="memberTableBody">
-          <tr><td colspan="6" class="empty-state">Belum ada data member.</td></tr>
-        </tbody>
-      </table>
+    <div class="member-list" id="memberList">
+      <div class="empty-state">Belum ada data member.</div>
     </div>
   </section>
+
+  <div class="manga-footer">— TO BE CONTINUED —</div>
 </div>
 
 <!-- JSONBin.io Connection Modal -->
 <div class="modal-backdrop" id="dbModal">
   <div class="modal">
     <h3>Koneksi JSONBin.io</h3>
-    <p class="sub">Override kredensial JSONBin.io di browser ini, atau edit langsung file <code>config.js</code> agar berlaku otomatis di Admin &amp; Member.</p>
+    <p class="sub">Override kredensial JSONBin.io di browser ini, atau edit file <code>config.js</code> agar otomatis dipakai Admin &amp; Member.</p>
     <div class="field">
       <label for="dbBinId">Bin ID</label>
-      <input class="input mono" id="dbBinId" type="text" placeholder="contoh: 67a1b2c3d4e5f67890123456" autocomplete="off"/>
+      <input class="input mono" id="dbBinId" type="text" placeholder="67a1b2c3d4e5f67890123456" autocomplete="off"/>
     </div>
     <div class="field">
       <label for="dbMasterKey">X-Master-Key</label>
@@ -722,8 +1052,8 @@
     </div>
     <div class="hint" id="dbTestStatus" style="min-height:18px;"></div>
     <div class="modal-footer">
-      <button class="btn btn-outline" id="btnCloseDbModal" type="button">Tutup</button>
-      <button class="btn btn-dark" id="btnTestDb" type="button">Tes &amp; Simpan</button>
+      <button class="btn btn-outline btn-sm" id="btnCloseDbModal" type="button">Tutup</button>
+      <button class="btn btn-dark btn-sm" id="btnTestDb" type="button">Tes &amp; Simpan</button>
     </div>
   </div>
 </div>
@@ -734,8 +1064,8 @@
     <h3>Hapus Akun Member?</h3>
     <p class="sub">Akun <strong id="delTargetName"></strong> akan dihapus dari JSONBin.io dan otomatis dikeluarkan dari APK member saat sinkronisasi berikutnya.</p>
     <div class="modal-footer">
-      <button class="btn btn-outline" id="btnCancelDelete" type="button">Batal</button>
-      <button class="btn btn-danger-solid" id="btnConfirmDelete" type="button">Ya, Hapus</button>
+      <button class="btn btn-outline btn-sm" id="btnCancelDelete" type="button">Batal</button>
+      <button class="btn btn-danger-solid btn-sm" id="btnConfirmDelete" type="button">Ya, Hapus</button>
     </div>
   </div>
 </div>
@@ -746,7 +1076,7 @@
 (() => {
   const CFG = window.APP_CONFIG || {};
   const OVERRIDE_KEY = 'admin_jsonbin_override_v1';
-  const ADMIN_AUTH_KEY = 'admin_unlocked_v1';
+  const ADMIN_AUTH_KEY = 'admin_unlocked_persist_v1';
   const POLL_MS = Number(CFG.ADMIN_POLL_MS) || 5000;
   const ONLINE_THRESHOLD_MS = Number(CFG.ONLINE_THRESHOLD_MS) || 25000;
   const ADMIN_PASS = String(CFG.ADMIN_PASSWORD || 'admin123');
@@ -827,7 +1157,6 @@
     return data;
   }
 
-  // Read-modify-write helper so admin edits never erase member heartbeats
   async function mutateBin(mutator) {
     const creds = getDbCreds();
     if (!creds.configured) {
@@ -885,8 +1214,8 @@
     $('kpiOnline').textContent = String(onlineCount);
     $('kpiOffline').textContent = String(offlineCount);
     $('kpiEuler').textContent = eulerKey ? 'Aktif' : 'Kosong';
-    $('kpiEuler').style.color = eulerKey ? '#059669' : '#64748b';
-    $('kpiEulerSub').textContent = eulerKey ? `Tersimpan (${eulerKey.length} karakter)` : 'Belum diisi';
+    $('kpiEuler').style.color = eulerKey ? '#007a3d' : '#525252';
+    $('kpiEulerSub').textContent = eulerKey ? `${eulerKey.length} karakter` : 'Belum diisi';
 
     const pill = $('eulerPill');
     pill.className = 'pill ' + (eulerKey ? 'pill-on' : 'pill-off');
@@ -916,50 +1245,64 @@
         return true;
       });
 
-    const tbody = $('memberTableBody');
+    const listEl = $('memberList');
     if (!filtered.length) {
-      tbody.innerHTML = `<tr><td colspan="6" class="empty-state">${
-        members.length ? 'Tidak ada member sesuai filter/pencarian.' : 'Belum ada akun member. Tambah member di form atas.'
-      }</td></tr>`;
+      listEl.innerHTML = `<div class="empty-state">${
+        members.length ? 'Tidak ada member sesuai filter/pencarian.' : 'Belum ada akun member. Tambah member di panel atas!'
+      }</div>`;
       return;
     }
 
-    tbody.innerHTML = filtered.map((m) => {
+    listEl.innerHTML = filtered.map((m) => {
       const on = isMemberOnline(m);
       const u = String(m.username || '');
       const p = String(m.password || '');
       const showPass = revealedPasswords.has(u);
       const dev = (m.device || '').trim() || 'Belum terdeteksi';
       const raw = (m.deviceRaw || '').trim();
+      const created = m.createdAt ? new Date(m.createdAt).toLocaleDateString('id-ID') : '';
+
       return `
-        <tr>
-          <td>
+        <article class="member-card ${on ? 'is-online' : ''}">
+          <div class="member-top">
+            <div class="member-identity">
+              <div class="member-name">${escapeHtml(u)}</div>
+              <div class="member-state-sub">${on ? '● Lagi buka APK' : '○ Tidak membuka APK'}</div>
+            </div>
             <span class="pill ${on ? 'pill-on' : 'pill-off'}">
               <span class="pill-dot"></span>
               <span>${on ? 'ON' : 'OFF'}</span>
             </span>
-            <div class="device-raw">${on ? 'Lagi buka APK' : 'Gak buka APK'}</div>
-          </td>
-          <td><strong>${escapeHtml(u)}</strong></td>
-          <td>
-            <div class="cred-cell">
+          </div>
+
+          <div class="member-meta-row">
+            <div class="cred-val">
+              <span class="cred-label">PASS</span>
               <span class="mono">${escapeHtml(showPass ? p : '•'.repeat(Math.min(Math.max(p.length, 6), 12)))}</span>
-              <button class="btn btn-outline btn-sm" type="button" data-action="toggle-pass" data-user="${escapeHtml(u)}">${showPass ? 'Tutup' : 'Lihat'}</button>
-              <button class="btn btn-outline btn-sm" type="button" data-action="copy-cred" data-user="${escapeHtml(u)}">Copy</button>
             </div>
-          </td>
-          <td>
-            <span class="device-badge">${escapeHtml(dev)}</span>
-            ${raw && raw !== dev ? `<div class="device-raw">${escapeHtml(raw)}</div>` : ''}
-          </td>
-          <td>
-            <div style="font-weight:500;">${escapeHtml(formatRelative(m.lastSeen))}</div>
-            ${m.createdAt ? `<div class="device-raw">Dibuat ${escapeHtml(new Date(m.createdAt).toLocaleDateString('id-ID'))}</div>` : ''}
-          </td>
-          <td style="text-align:right;">
-            <button class="btn btn-danger btn-sm" type="button" data-action="delete" data-user="${escapeHtml(u)}">Hapus</button>
-          </td>
-        </tr>
+            <div class="cred-btns">
+              <button class="btn btn-outline btn-sm" type="button" data-action="toggle-pass" data-user="${escapeHtml(u)}">${showPass ? 'Tutup' : 'Lihat'}</button>
+              <button class="btn btn-yellow btn-sm" type="button" data-action="copy-cred" data-user="${escapeHtml(u)}">Copy</button>
+            </div>
+          </div>
+
+          <div class="member-info-grid">
+            <div class="info-box">
+              <div class="info-label">Perangkat HP</div>
+              <div class="info-value">${escapeHtml(dev)}</div>
+              ${raw && raw !== dev ? `<div class="info-sub">${escapeHtml(raw)}</div>` : ''}
+            </div>
+            <div class="info-box">
+              <div class="info-label">Terakhir Aktif</div>
+              <div class="info-value">${escapeHtml(formatRelative(m.lastSeen))}</div>
+              ${created ? `<div class="info-sub">Dibuat ${escapeHtml(created)}</div>` : ''}
+            </div>
+          </div>
+
+          <div class="member-footer">
+            <button class="btn btn-danger btn-sm" type="button" data-action="delete" data-user="${escapeHtml(u)}">Hapus Member</button>
+          </div>
+        </article>
       `;
     }).join('');
   }
@@ -978,9 +1321,9 @@
       state = latest;
       renderAll();
       const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      $('lastSyncLabel').textContent = `Terakhir sync: ${nowStr}`;
-      setSyncUI('live', autoPoll ? 'Terhubung • Realtime aktif' : 'Terhubung • Auto-refresh dijeda');
-      if (!silent) showToast('Data diperbarui');
+      $('lastSyncLabel').textContent = `Sync: ${nowStr}`;
+      setSyncUI('live', autoPoll ? 'Terhubung • Realtime ON' : 'Terhubung • Dijeda');
+      if (!silent) showToast('Data berhasil diperbarui!');
     } catch (err) {
       setSyncUI('err', `Gagal sync (${err.message})`);
       if (!silent) showToast(`Gagal koneksi JSONBin: ${err.message}`);
@@ -997,39 +1340,62 @@
     }, POLL_MS);
   }
 
-  // Update relative time & ON/OFF badge every 2s locally for crisp accuracy
   setInterval(() => {
     if (state.members && state.members.length) renderAll();
   }, 2000);
 
-  // Admin Login Gate
+  // Persistent Admin Login (localStorage — stays logged in until explicit Logout)
+  function isAdminUnlocked() {
+    try {
+      return localStorage.getItem(ADMIN_AUTH_KEY) === '1';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function setAdminUnlocked(val) {
+    try {
+      if (val) localStorage.setItem(ADMIN_AUTH_KEY, '1');
+      else localStorage.removeItem(ADMIN_AUTH_KEY);
+    } catch (e) {}
+  }
+
   function checkAdminAuth() {
-    const unlocked = sessionStorage.getItem(ADMIN_AUTH_KEY) === '1';
+    const unlocked = isAdminUnlocked();
     $('adminLoginGate').classList.toggle('hidden', unlocked);
     if (unlocked) {
       renderAll();
       syncNow(true);
       startPolling();
+    } else {
+      clearInterval(pollTimer);
     }
   }
+
+  $('toggleLoginPassVis').addEventListener('click', () => {
+    const inp = $('adminPassInput');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  });
 
   $('adminLoginForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const val = $('adminPassInput').value;
     if (val === ADMIN_PASS) {
-      sessionStorage.setItem(ADMIN_AUTH_KEY, '1');
+      setAdminUnlocked(true);
       $('adminPassInput').value = '';
       $('adminLoginErr').textContent = '';
       checkAdminAuth();
+      showToast('Login berhasil! Sesi tersimpan.');
     } else {
-      $('adminLoginErr').textContent = 'Password admin salah.';
+      $('adminLoginErr').textContent = 'Password admin salah!';
     }
   });
 
   $('btnLockAdmin').addEventListener('click', () => {
-    sessionStorage.removeItem(ADMIN_AUTH_KEY);
+    setAdminUnlocked(false);
     clearInterval(pollTimer);
     checkAdminAuth();
+    showToast('Kamu sudah logout.');
   });
 
   // Topbar actions
@@ -1038,9 +1404,13 @@
     autoPoll = !autoPoll;
     $('btnToggleAuto').textContent = `Realtime: ${autoPoll ? 'ON' : 'OFF'}`;
     if (autoPoll) {
+      $('btnToggleAuto').classList.add('btn-yellow');
+      $('btnToggleAuto').classList.remove('btn-outline');
       syncNow(true);
       startPolling();
     } else {
+      $('btnToggleAuto').classList.remove('btn-yellow');
+      $('btnToggleAuto').classList.add('btn-outline');
       clearInterval(pollTimer);
       setSyncUI('', 'Auto-refresh dijeda');
     }
@@ -1063,11 +1433,11 @@
     const masterKey = $('dbMasterKey').value.trim();
     if (!binId || !masterKey) {
       $('dbTestStatus').textContent = 'Isi Bin ID dan X-Master-Key terlebih dahulu.';
-      $('dbTestStatus').style.color = '#ef4444';
+      $('dbTestStatus').style.color = '#c8002b';
       return;
     }
     $('dbTestStatus').textContent = 'Menguji koneksi ke JSONBin.io…';
-    $('dbTestStatus').style.color = '#64748b';
+    $('dbTestStatus').style.color = '#525252';
     try {
       const data = await readBin({ binId, masterKey });
       localStorage.setItem(OVERRIDE_KEY, JSON.stringify({ binId, masterKey }));
@@ -1079,7 +1449,7 @@
       startPolling();
     } catch (err) {
       $('dbTestStatus').textContent = `Gagal terhubung: ${err.message}. Pastikan Bin ID & X-Master-Key benar.`;
-      $('dbTestStatus').style.color = '#ef4444';
+      $('dbTestStatus').style.color = '#c8002b';
     }
   });
 
@@ -1171,8 +1541,8 @@
     }
   });
 
-  // Table Actions (toggle password, copy, delete)
-  $('memberTableBody').addEventListener('click', (e) => {
+  // Member Card Actions (toggle password, copy, delete)
+  $('memberList').addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-action]');
     if (!btn) return;
     const action = btn.dataset.action;
