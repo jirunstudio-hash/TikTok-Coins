@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Admin Dashboard — TikTok Coins</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="./config.js"></script>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #e5e7eb;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #fe2c55;
+    --accent-hover: #e11d48;
+    --accent-soft: #fff1f2;
+    --cyan: #0891b2;
+    --on: #10b981;
+    --on-soft: #ecfdf5;
+    --off: #94a3b8;
+    --off-soft: #f1f5f9;
+    --danger: #ef4444;
+    --danger-soft: #fef2f2;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 14px rgba(15, 23, 42, 0.03);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* Admin Login Gate */
+  .login-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .login-gate.hidden { display: none; }
+  .login-box {
+    width: 100%;
+    max-width: 380px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 28px 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    text-align: center;
+  }
+  .brand-mark {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 14px;
+    border-radius: 14px;
+    background: #0f172a;
+    display: grid;
+    place-items: center;
+  }
+  .login-box h1 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .login-box p {
+    margin: 0 0 20px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .field {
+    text-align: left;
+    margin-bottom: 14px;
+  }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 6px;
+  }
+  .input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .input {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(254, 44, 85, 0.1);
+  }
+  .input.with-icon { padding-right: 40px; }
+  .icon-btn-inline {
+    position: absolute;
+    right: 6px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+  .icon-btn-inline:hover { background: #f1f5f9; color: var(--text); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 15px;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+  .btn-dark { background: #0f172a; color: #fff; }
+  .btn-dark:hover:not(:disabled) { background: #1e293b; }
+  .btn-outline {
+    background: #fff;
+    color: #334155;
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover:not(:disabled) { background: #f8fafc; }
+  .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
+  .btn-danger:hover:not(:disabled) { background: #fee2e2; }
+  .btn-danger-solid { background: var(--danger); color: #fff; }
+  .btn-danger-solid:hover:not(:disabled) { background: #dc2626; }
+  .btn-sm { height: 32px; padding: 0 10px; font-size: 12px; border-radius: 8px; }
+  .btn-block { width: 100%; height: 42px; }
+
+  .error-text {
+    color: var(--danger);
+    font-size: 12.5px;
+    font-weight: 500;
+    margin: 8px 0 0;
+    min-height: 18px;
+  }
+
+  /* App Shell */
+  .app {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px 16px 40px;
+  }
+
+  /* Topbar */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .topbar-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: #0f172a;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .topbar h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .sync-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .sync-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--off);
+    flex-shrink: 0;
+  }
+  .sync-dot.live {
+    background: var(--on);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+    animation: pulseGreen 1.8s infinite;
+  }
+  .sync-dot.err { background: var(--danger); }
+  @keyframes pulseGreen {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+    70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  }
+  .topbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Alert Banner for Missing Config */
+  .banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .banner.show { display: flex; }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .kpi-value {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+  .kpi-value.on { color: #059669; }
+  .kpi-value.off { color: #475569; }
+  .kpi-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+
+  /* Two-Column Forms */
+  .panels-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .card-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pill-on { background: var(--on-soft); color: #047857; }
+  .pill-off { background: var(--off-soft); color: #64748b; }
+  .pill-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .pill-on .pill-dot {
+    background: var(--on);
+    animation: pulseGreen 1.8s infinite;
+  }
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .hint {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin: 6px 0 0;
+    line-height: 1.45;
+  }
+  .inline-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  /* Member Monitor Section */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .search-wrap {
+    flex: 1 1 220px;
+    max-width: 340px;
+  }
+  .filter-tabs {
+    display: inline-flex;
+    background: #f1f5f9;
+    padding: 3px;
+    border-radius: 10px;
+    gap: 2px;
+  }
+  .filter-tab {
+    border: none;
+    background: transparent;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+  }
+  .filter-tab.active {
+    background: #fff;
+    color: var(--text);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 680px;
+  }
+  thead th {
+    text-align: left;
+    padding: 11px 12px;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody td {
+    padding: 12px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: #fafbfd; }
+
+  .device-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: #0f172a;
+    background: #f1f5f9;
+    padding: 4px 9px;
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .device-raw {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .cred-cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    color: #1e293b;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 900;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 440px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+  }
+  .modal h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .modal p.sub {
+    margin: 0 0 16px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%) translateY(18px);
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 1000;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 820px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .panels-grid { grid-template-columns: 1fr; }
+    .inline-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .app { padding: 10px 10px 30px; }
+    .topbar { padding: 12px; }
+    .topbar-actions { width: 100%; }
+    .topbar-actions .btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Admin Password Gate -->
+<div class="login-gate" id="adminLoginGate">
+  <div class="login-box">
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 48 48" fill="none">
+        <path d="M33.2 8.2C31.4 6.2 30.3 3.6 30.1 1H24.3V31.4C24.3 34.4 21.9 36.8 18.9 36.8C15.9 36.8 13.5 34.4 13.5 31.4C13.5 28.5 15.8 26.1 18.7 26V20.1C12.5 20.2 7.6 25.2 7.6 31.4C7.6 37.6 12.6 42.7 18.9 42.7C25.1 42.7 30.2 37.6 30.2 31.4V15.9C32.8 17.8 36 18.9 39.4 18.9V13.1C37 13 34.7 10.9 33.2 8.2Z" fill="#00F2EA" transform="translate(-1.3,-1)"/>
+        <path d="M33.2 8.2C31.4 6.2 30.3 3.6 30.1 1H24.3V31.4C24.3 34.4 21.9 36.8 18.9 36.8C15.9 36.8 13.5 34.4 13.5 31.4C13.5 28.5 15.8 26.1 18.7 26V20.1C12.5 20.2 7.6 25.2 7.6 31.4C7.6 37.6 12.6 42.7 18.9 42.7C25.1 42.7 30.2 37.6 30.2 31.4V15.9C32.8 17.8 36 18.9 39.4 18.9V13.1C37 13 34.7 10.9 33.2 8.2Z" fill="#FE2C55" transform="translate(1.3,1)"/>
+        <path d="M33.2 8.2C31.4 6.2 30.3 3.6 30.1 1H24.3V31.4C24.3 34.4 21.9 36.8 18.9 36.8C15.9 36.8 13.5 34.4 13.5 31.4C13.5 28.5 15.8 26.1 18.7 26V20.1C12.5 20.2 7.6 25.2 7.6 31.4C7.6 37.6 12.6 42.7 18.9 42.7C25.1 42.7 30.2 37.6 30.2 31.4V15.9C32.8 17.8 36 18.9 39.4 18.9V13.1C37 13 34.7 10.9 33.2 8.2Z" fill="#FFFFFF"/>
+      </svg>
+    </div>
+    <h1>Dashboard Admin</h1>
+    <p>Masukkan password admin untuk mengelola member &amp; API Euler Stream.</p>
+    <form id="adminLoginForm">
+      <div class="field">
+        <label for="adminPassInput">Password Admin</label>
+        <input class="input" id="adminPassInput" type="password" placeholder="Masukkan password" autocomplete="current-password" required/>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Masuk Dashboard</button>
+      <div class="error-text" id="adminLoginErr"></div>
+    </form>
+  </div>
+</div>
+
+<!-- Main Dashboard -->
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Admin Dashboard — TikTok Coins</h1>
+        <div class="sync-line">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncText">Menunggu koneksi JSONBin.io…</span>
+        </div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-outline btn-sm" id="btnToggleAuto" type="button">Realtime: ON</button>
+      <button class="btn btn-outline btn-sm" id="btnRefresh" type="button">Refresh</button>
+      <button class="btn btn-dark btn-sm" id="btnOpenDbModal" type="button">Koneksi JSONBin</button>
+      <button class="btn btn-outline btn-sm" id="btnLockAdmin" type="button">Kunci</button>
+    </div>
+  </header>
+
+  <div class="banner" id="configBanner">
+    <span>Database JSONBin.io belum diatur. Masukkan <strong>Bin ID</strong> &amp; <strong>X-Master-Key</strong> di file <code>config.js</code> atau klik tombol di kanan.</span>
+    <button class="btn btn-dark btn-sm" id="btnBannerSetup" type="button">Atur JSONBin.io</button>
+  </div>
+
+  <!-- KPI Cards -->
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Member</div>
+      <div class="kpi-value" id="kpiTotal">0</div>
+      <div class="kpi-sub">Akun terdaftar</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Member ON</div>
+      <div class="kpi-value on" id="kpiOnline">0</div>
+      <div class="kpi-sub">Sedang membuka APK</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Member OFF</div>
+      <div class="kpi-value off" id="kpiOffline">0</div>
+      <div class="kpi-sub">Tidak membuka APK</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">API Euler Stream</div>
+      <div class="kpi-value" id="kpiEuler" style="font-size:18px; padding-top:4px;">Kosong</div>
+      <div class="kpi-sub" id="kpiEulerSub">Belum diisi</div>
+    </div>
+  </section>
+
+  <!-- Settings & Create Member -->
+  <section class="panels-grid">
+    <!-- Euler Stream API Setting -->
+    <div class="card">
+      <div class="card-head">
+        <h2>Setting API Euler Stream</h2>
+        <span class="pill pill-off" id="eulerPill"><span class="pill-dot"></span><span>Kosong</span></span>
+      </div>
+      <div class="field">
+        <label for="eulerInput">Euler Stream API Key</label>
+        <div class="input-wrap">
+          <input class="input with-icon" id="eulerInput" type="password" placeholder="Tempel API Key Euler Stream di sini" autocomplete="off"/>
+          <button class="icon-btn-inline" id="toggleEulerVis" type="button" title="Tampilkan / sembunyikan">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <p class="hint">Tersimpan di JSONBin.io dan otomatis dipakai oleh semua APK member tanpa member bisa klik tombol titik 3.</p>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" id="btnSaveEuler" type="button">Simpan API Key</button>
+        <button class="btn btn-outline" id="btnClearEuler" type="button">Hapus Key</button>
+      </div>
+    </div>
+
+    <!-- Create Member Form -->
+    <div class="card">
+      <div class="card-head">
+        <h2>Buat Akun Member Baru</h2>
+        <button class="btn btn-outline btn-sm" id="btnGenPass" type="button">Acak Password</button>
+      </div>
+      <form id="addMemberForm">
+        <div class="inline-row">
+          <div class="field">
+            <label for="newUsername">Username</label>
+            <input class="input" id="newUsername" type="text" placeholder="contoh: budi01" autocomplete="off" required/>
+          </div>
+          <div class="field">
+            <label for="newPassword">Password</label>
+            <input class="input" id="newPassword" type="text" placeholder="contoh: 123456" autocomplete="off" required/>
+          </div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-dark" id="btnAddMember" type="submit">+ Tambah Member</button>
+        </div>
+        <p class="hint">Member cukup login 1× di APK. Selama tidak hapus data aplikasi, tidak akan diminta login ulang.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Live Member Table -->
+  <section class="card">
+    <div class="card-head">
+      <h2>Monitor Member Realtime</h2>
+      <span style="font-size:12px; color:var(--muted);" id="lastSyncLabel">Terakhir sync: -</span>
+    </div>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <input class="input" id="searchInput" type="search" placeholder="Cari username atau perangkat HP…"/>
+      </div>
+      <div class="filter-tabs" role="tablist">
+        <button class="filter-tab active" data-filter="all" type="button">Semua</button>
+        <button class="filter-tab" data-filter="on" type="button">ON</button>
+        <button class="filter-tab" data-filter="off" type="button">OFF</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>Username</th>
+            <th>Password</th>
+            <th>Perangkat HP</th>
+            <th>Terakhir Aktif</th>
+            <th style="text-align:right;">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="memberTableBody">
+          <tr><td colspan="6" class="empty-state">Belum ada data member.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- JSONBin.io Connection Modal -->
+<div class="modal-backdrop" id="dbModal">
+  <div class="modal">
+    <h3>Koneksi JSONBin.io</h3>
+    <p class="sub">Override kredensial JSONBin.io di browser ini, atau edit langsung file <code>config.js</code> agar berlaku otomatis di Admin &amp; Member.</p>
+    <div class="field">
+      <label for="dbBinId">Bin ID</label>
+      <input class="input mono" id="dbBinId" type="text" placeholder="contoh: 67a1b2c3d4e5f67890123456" autocomplete="off"/>
+    </div>
+    <div class="field">
+      <label for="dbMasterKey">X-Master-Key</label>
+      <input class="input mono" id="dbMasterKey" type="password" placeholder="$2a$10$..." autocomplete="off"/>
+    </div>
+    <div class="hint" id="dbTestStatus" style="min-height:18px;"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="btnCloseDbModal" type="button">Tutup</button>
+      <button class="btn btn-dark" id="btnTestDb" type="button">Tes &amp; Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal-backdrop" id="deleteModal">
+  <div class="modal">
+    <h3>Hapus Akun Member?</h3>
+    <p class="sub">Akun <strong id="delTargetName"></strong> akan dihapus dari JSONBin.io dan otomatis dikeluarkan dari APK member saat sinkronisasi berikutnya.</p>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="btnCancelDelete" type="button">Batal</button>
+      <button class="btn btn-danger-solid" id="btnConfirmDelete" type="button">Ya, Hapus</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const CFG = window.APP_CONFIG || {};
+  const OVERRIDE_KEY = 'admin_jsonbin_override_v1';
+  const ADMIN_AUTH_KEY = 'admin_unlocked_v1';
+  const POLL_MS = Number(CFG.ADMIN_POLL_MS) || 5000;
+  const ONLINE_THRESHOLD_MS = Number(CFG.ONLINE_THRESHOLD_MS) || 25000;
+  const ADMIN_PASS = String(CFG.ADMIN_PASSWORD || 'admin123');
+
+  let state = { settings: { eulerApiKey: '' }, members: [], updatedAt: 0 };
+  let autoPoll = true;
+  let pollTimer = null;
+  let filterMode = 'all';
+  let searchQuery = '';
+  let revealedPasswords = new Set();
+  let pendingDeleteUsername = null;
+  let toastTimer = null;
+  let isSyncing = false;
+  let eulerDirty = false;
+
+  const $ = (id) => document.getElementById(id);
+
+  function showToast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  function getDbCreds() {
+    let ov = null;
+    try { ov = JSON.parse(localStorage.getItem(OVERRIDE_KEY) || 'null'); } catch (e) {}
+    const binId = ((ov && ov.binId) || CFG.JSONBIN_BIN_ID || '').trim();
+    const masterKey = ((ov && ov.masterKey) || CFG.JSONBIN_MASTER_KEY || '').trim();
+    const configured =
+      Boolean(binId && masterKey) &&
+      !binId.includes('GANTI_DENGAN') &&
+      !masterKey.includes('GANTI_DENGAN');
+    return { binId, masterKey, configured };
+  }
+
+  function setSyncUI(status, text) {
+    const dot = $('syncDot');
+    dot.className = 'sync-dot' + (status === 'live' ? ' live' : status === 'err' ? ' err' : '');
+    $('syncText').textContent = text;
+  }
+
+  async function readBin(creds = getDbCreds()) {
+    const resp = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(creds.binId)}/latest`, {
+      method: 'GET',
+      cache: 'no-store',
+      headers: {
+        'X-Master-Key': creds.masterKey,
+        'X-Bin-Meta': 'false'
+      }
+    });
+    if (!resp.ok) {
+      throw new Error(`HTTP ${resp.status}`);
+    }
+    const raw = await resp.json();
+    const record = raw && raw.record ? raw.record : raw;
+    return {
+      settings: Object.assign({ eulerApiKey: '' }, record && record.settings ? record.settings : {}),
+      members: Array.isArray(record && record.members) ? record.members : [],
+      updatedAt: Number(record && record.updatedAt) || 0
+    };
+  }
+
+  async function writeBin(data, creds = getDbCreds()) {
+    data.updatedAt = Date.now();
+    const resp = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(creds.binId)}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Master-Key': creds.masterKey
+      },
+      body: JSON.stringify(data)
+    });
+    if (!resp.ok) {
+      throw new Error(`HTTP ${resp.status}`);
+    }
+    return data;
+  }
+
+  // Read-modify-write helper so admin edits never erase member heartbeats
+  async function mutateBin(mutator) {
+    const creds = getDbCreds();
+    if (!creds.configured) {
+      openDbModal();
+      throw new Error('JSONBin.io belum dikonfigurasi');
+    }
+    const latest = await readBin(creds);
+    const next = mutator(latest) || latest;
+    await writeBin(next, creds);
+    state = next;
+    renderAll();
+    return next;
+  }
+
+  function isMemberOnline(m) {
+    if (!m || !m.online) return false;
+    const last = Number(m.lastSeen) || 0;
+    return last > 0 && (Date.now() - last) <= ONLINE_THRESHOLD_MS;
+  }
+
+  function formatRelative(ts) {
+    const n = Number(ts) || 0;
+    if (!n) return 'Belum pernah';
+    const diffSec = Math.max(0, Math.floor((Date.now() - n) / 1000));
+    if (diffSec < 5) return 'Baru saja';
+    if (diffSec < 60) return `${diffSec} dtk lalu`;
+    const min = Math.floor(diffSec / 60);
+    if (min < 60) return `${min} mnt lalu`;
+    const hr = Math.floor(min / 60);
+    if (hr < 24) return `${hr} jam lalu`;
+    const d = new Date(n);
+    return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) + ' ' +
+           d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function escapeHtml(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function renderAll() {
+    const creds = getDbCreds();
+    $('configBanner').classList.toggle('show', !creds.configured);
+
+    const members = state.members || [];
+    const onlineCount = members.filter(isMemberOnline).length;
+    const offlineCount = members.length - onlineCount;
+    const eulerKey = (state.settings && state.settings.eulerApiKey || '').trim();
+
+    $('kpiTotal').textContent = String(members.length);
+    $('kpiOnline').textContent = String(onlineCount);
+    $('kpiOffline').textContent = String(offlineCount);
+    $('kpiEuler').textContent = eulerKey ? 'Aktif' : 'Kosong';
+    $('kpiEuler').style.color = eulerKey ? '#059669' : '#64748b';
+    $('kpiEulerSub').textContent = eulerKey ? `Tersimpan (${eulerKey.length} karakter)` : 'Belum diisi';
+
+    const pill = $('eulerPill');
+    pill.className = 'pill ' + (eulerKey ? 'pill-on' : 'pill-off');
+    pill.innerHTML = `<span class="pill-dot"></span><span>${eulerKey ? 'Aktif' : 'Kosong'}</span>`;
+
+    if (!eulerDirty && document.activeElement !== $('eulerInput')) {
+      $('eulerInput').value = eulerKey;
+    }
+
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = members
+      .slice()
+      .sort((a, b) => {
+        const ao = isMemberOnline(a) ? 1 : 0;
+        const bo = isMemberOnline(b) ? 1 : 0;
+        if (bo !== ao) return bo - ao;
+        return (Number(b.lastSeen) || 0) - (Number(a.lastSeen) || 0);
+      })
+      .filter((m) => {
+        const on = isMemberOnline(m);
+        if (filterMode === 'on' && !on) return false;
+        if (filterMode === 'off' && on) return false;
+        if (q) {
+          const hay = `${m.username || ''} ${m.device || ''} ${m.deviceRaw || ''}`.toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
+      });
+
+    const tbody = $('memberTableBody');
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="6" class="empty-state">${
+        members.length ? 'Tidak ada member sesuai filter/pencarian.' : 'Belum ada akun member. Tambah member di form atas.'
+      }</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map((m) => {
+      const on = isMemberOnline(m);
+      const u = String(m.username || '');
+      const p = String(m.password || '');
+      const showPass = revealedPasswords.has(u);
+      const dev = (m.device || '').trim() || 'Belum terdeteksi';
+      const raw = (m.deviceRaw || '').trim();
+      return `
+        <tr>
+          <td>
+            <span class="pill ${on ? 'pill-on' : 'pill-off'}">
+              <span class="pill-dot"></span>
+              <span>${on ? 'ON' : 'OFF'}</span>
+            </span>
+            <div class="device-raw">${on ? 'Lagi buka APK' : 'Gak buka APK'}</div>
+          </td>
+          <td><strong>${escapeHtml(u)}</strong></td>
+          <td>
+            <div class="cred-cell">
+              <span class="mono">${escapeHtml(showPass ? p : '•'.repeat(Math.min(Math.max(p.length, 6), 12)))}</span>
+              <button class="btn btn-outline btn-sm" type="button" data-action="toggle-pass" data-user="${escapeHtml(u)}">${showPass ? 'Tutup' : 'Lihat'}</button>
+              <button class="btn btn-outline btn-sm" type="button" data-action="copy-cred" data-user="${escapeHtml(u)}">Copy</button>
+            </div>
+          </td>
+          <td>
+            <span class="device-badge">${escapeHtml(dev)}</span>
+            ${raw && raw !== dev ? `<div class="device-raw">${escapeHtml(raw)}</div>` : ''}
+          </td>
+          <td>
+            <div style="font-weight:500;">${escapeHtml(formatRelative(m.lastSeen))}</div>
+            ${m.createdAt ? `<div class="device-raw">Dibuat ${escapeHtml(new Date(m.createdAt).toLocaleDateString('id-ID'))}</div>` : ''}
+          </td>
+          <td style="text-align:right;">
+            <button class="btn btn-danger btn-sm" type="button" data-action="delete" data-user="${escapeHtml(u)}">Hapus</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  async function syncNow(silent = true) {
+    const creds = getDbCreds();
+    if (!creds.configured) {
+      setSyncUI('err', 'JSONBin.io belum diatur');
+      $('configBanner').classList.add('show');
+      return;
+    }
+    if (isSyncing) return;
+    isSyncing = true;
+    try {
+      const latest = await readBin(creds);
+      state = latest;
+      renderAll();
+      const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      $('lastSyncLabel').textContent = `Terakhir sync: ${nowStr}`;
+      setSyncUI('live', autoPoll ? 'Terhubung • Realtime aktif' : 'Terhubung • Auto-refresh dijeda');
+      if (!silent) showToast('Data diperbarui');
+    } catch (err) {
+      setSyncUI('err', `Gagal sync (${err.message})`);
+      if (!silent) showToast(`Gagal koneksi JSONBin: ${err.message}`);
+    } finally {
+      isSyncing = false;
+    }
+  }
+
+  function startPolling() {
+    clearInterval(pollTimer);
+    if (!autoPoll) return;
+    pollTimer = setInterval(() => {
+      if (document.visibilityState === 'visible') syncNow(true);
+    }, POLL_MS);
+  }
+
+  // Update relative time & ON/OFF badge every 2s locally for crisp accuracy
+  setInterval(() => {
+    if (state.members && state.members.length) renderAll();
+  }, 2000);
+
+  // Admin Login Gate
+  function checkAdminAuth() {
+    const unlocked = sessionStorage.getItem(ADMIN_AUTH_KEY) === '1';
+    $('adminLoginGate').classList.toggle('hidden', unlocked);
+    if (unlocked) {
+      renderAll();
+      syncNow(true);
+      startPolling();
+    }
+  }
+
+  $('adminLoginForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = $('adminPassInput').value;
+    if (val === ADMIN_PASS) {
+      sessionStorage.setItem(ADMIN_AUTH_KEY, '1');
+      $('adminPassInput').value = '';
+      $('adminLoginErr').textContent = '';
+      checkAdminAuth();
+    } else {
+      $('adminLoginErr').textContent = 'Password admin salah.';
+    }
+  });
+
+  $('btnLockAdmin').addEventListener('click', () => {
+    sessionStorage.removeItem(ADMIN_AUTH_KEY);
+    clearInterval(pollTimer);
+    checkAdminAuth();
+  });
+
+  // Topbar actions
+  $('btnRefresh').addEventListener('click', () => syncNow(false));
+  $('btnToggleAuto').addEventListener('click', () => {
+    autoPoll = !autoPoll;
+    $('btnToggleAuto').textContent = `Realtime: ${autoPoll ? 'ON' : 'OFF'}`;
+    if (autoPoll) {
+      syncNow(true);
+      startPolling();
+    } else {
+      clearInterval(pollTimer);
+      setSyncUI('', 'Auto-refresh dijeda');
+    }
+  });
+
+  // JSONBin Modal
+  function openDbModal() {
+    const creds = getDbCreds();
+    $('dbBinId').value = creds.binId.includes('GANTI_DENGAN') ? '' : creds.binId;
+    $('dbMasterKey').value = creds.masterKey.includes('GANTI_DENGAN') ? '' : creds.masterKey;
+    $('dbTestStatus').textContent = '';
+    $('dbModal').classList.add('show');
+  }
+  $('btnOpenDbModal').addEventListener('click', openDbModal);
+  $('btnBannerSetup').addEventListener('click', openDbModal);
+  $('btnCloseDbModal').addEventListener('click', () => $('dbModal').classList.remove('show'));
+
+  $('btnTestDb').addEventListener('click', async () => {
+    const binId = $('dbBinId').value.trim();
+    const masterKey = $('dbMasterKey').value.trim();
+    if (!binId || !masterKey) {
+      $('dbTestStatus').textContent = 'Isi Bin ID dan X-Master-Key terlebih dahulu.';
+      $('dbTestStatus').style.color = '#ef4444';
+      return;
+    }
+    $('dbTestStatus').textContent = 'Menguji koneksi ke JSONBin.io…';
+    $('dbTestStatus').style.color = '#64748b';
+    try {
+      const data = await readBin({ binId, masterKey });
+      localStorage.setItem(OVERRIDE_KEY, JSON.stringify({ binId, masterKey }));
+      state = data;
+      renderAll();
+      $('dbModal').classList.remove('show');
+      showToast('Koneksi JSONBin.io berhasil!');
+      syncNow(true);
+      startPolling();
+    } catch (err) {
+      $('dbTestStatus').textContent = `Gagal terhubung: ${err.message}. Pastikan Bin ID & X-Master-Key benar.`;
+      $('dbTestStatus').style.color = '#ef4444';
+    }
+  });
+
+  // Euler Stream Settings
+  $('eulerInput').addEventListener('input', () => { eulerDirty = true; });
+  $('toggleEulerVis').addEventListener('click', () => {
+    const inp = $('eulerInput');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  });
+  $('btnSaveEuler').addEventListener('click', async () => {
+    const key = $('eulerInput').value.trim();
+    const btn = $('btnSaveEuler');
+    btn.disabled = true;
+    try {
+      await mutateBin((db) => {
+        db.settings = db.settings || {};
+        db.settings.eulerApiKey = key;
+        return db;
+      });
+      eulerDirty = false;
+      showToast('API Key Euler Stream disimpan!');
+    } catch (err) {
+      showToast(`Gagal simpan: ${err.message}`);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+  $('btnClearEuler').addEventListener('click', async () => {
+    const btn = $('btnClearEuler');
+    btn.disabled = true;
+    try {
+      await mutateBin((db) => {
+        db.settings = db.settings || {};
+        db.settings.eulerApiKey = '';
+        return db;
+      });
+      $('eulerInput').value = '';
+      eulerDirty = false;
+      showToast('API Key Euler Stream dihapus');
+    } catch (err) {
+      showToast(`Gagal hapus: ${err.message}`);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // Create Member
+  $('btnGenPass').addEventListener('click', () => {
+    const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+    let out = '';
+    for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+    $('newPassword').value = out;
+  });
+
+  $('addMemberForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const username = $('newUsername').value.trim().replace(/\s+/g, '');
+    const password = $('newPassword').value.trim();
+    if (!username || !password) return;
+
+    const btn = $('btnAddMember');
+    btn.disabled = true;
+    try {
+      await mutateBin((db) => {
+        const exists = db.members.some((m) => String(m.username || '').toLowerCase() === username.toLowerCase());
+        if (exists) {
+          throw new Error(`Username "${username}" sudah dipakai`);
+        }
+        db.members.push({
+          id: 'm_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          username,
+          password,
+          createdAt: new Date().toISOString(),
+          online: false,
+          lastSeen: 0,
+          device: '',
+          deviceRaw: '',
+          lastLoginAt: ''
+        });
+        return db;
+      });
+      $('newUsername').value = '';
+      $('newPassword').value = '';
+      showToast(`Member "${username}" berhasil dibuat!`);
+    } catch (err) {
+      showToast(err.message);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // Table Actions (toggle password, copy, delete)
+  $('memberTableBody').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-action]');
+    if (!btn) return;
+    const action = btn.dataset.action;
+    const user = btn.dataset.user;
+    if (action === 'toggle-pass') {
+      if (revealedPasswords.has(user)) revealedPasswords.delete(user);
+      else revealedPasswords.add(user);
+      renderAll();
+    } else if (action === 'copy-cred') {
+      const m = (state.members || []).find((x) => x.username === user);
+      if (!m) return;
+      const text = `Username: ${m.username}\nPassword: ${m.password}`;
+      navigator.clipboard?.writeText(text).then(() => showToast('Akun disalin ke clipboard')).catch(() => showToast('Gagal menyalin'));
+    } else if (action === 'delete') {
+      pendingDeleteUsername = user;
+      $('delTargetName').textContent = user;
+      $('deleteModal').classList.add('show');
+    }
+  });
+
+  $('btnCancelDelete').addEventListener('click', () => {
+    pendingDeleteUsername = null;
+    $('deleteModal').classList.remove('show');
+  });
+
+  $('btnConfirmDelete').addEventListener('click', async () => {
+    if (!pendingDeleteUsername) return;
+    const target = pendingDeleteUsername;
+    const btn = $('btnConfirmDelete');
+    btn.disabled = true;
+    try {
+      await mutateBin((db) => {
+        db.members = db.members.filter((m) => m.username !== target);
+        return db;
+      });
+      showToast(`Akun "${target}" dihapus`);
+      pendingDeleteUsername = null;
+      $('deleteModal').classList.remove('show');
+    } catch (err) {
+      showToast(`Gagal menghapus: ${err.message}`);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // Filters & Search
+  $('searchInput').addEventListener('input', (e) => {
+    searchQuery = e.target.value;
+    renderAll();
+  });
+
+  document.querySelectorAll('.filter-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.filter-tab').forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      filterMode = tab.dataset.filter;
+      renderAll();
+    });
+  });
+
+  checkAdminAuth();
+})();
+</script>
+</body>
+</html>
